@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FastEats - Modern Menu</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f20d0d",
+                        "primary-dark": "#d00000",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#221010",
+                        "card-light": "#ffffff",
+                        "card-dark": "#361b1b",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal chips */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-50 font-display min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#f5f0f0] dark:border-[#361b1b] transition-colors duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+<!-- Logo & Brand -->
+<div class="flex items-center gap-2 flex-shrink-0">
+<div class="w-8 h-8 sm:w-10 sm:h-10 text-primary bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl sm:text-3xl">fastfood</span>
+</div>
+<h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">FastEats</h1>
+</div>
+<!-- Desktop Search (Hidden on Mobile) -->
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border-none rounded-full bg-[#f5f0f0] dark:bg-[#361b1b] text-slate-900 dark:text-white placeholder-slate-500 focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-[#2a1515] transition-all" placeholder="Search for burgers, drinks..." type="text"/>
+</div>
+</div>
+<!-- Nav Actions -->
+<div class="flex items-center gap-2 sm:gap-4">
+<nav class="hidden lg:flex items-center gap-6 mr-4">
+<a class="text-sm font-bold text-slate-900 dark:text-white hover:text-primary transition-colors" href="#">Menu</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Locations</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Rewards</a>
+</nav>
+<button class="relative p-2 text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-1 right-0.5 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-white dark:border-background-dark">2</span>
+</button>
+<button class="hidden sm:flex bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full text-sm font-bold transition-transform active:scale-95 shadow-lg shadow-primary/20">
+                        Order Now
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative bg-background-light dark:bg-background-dark pt-6 pb-2">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="rounded-2xl sm:rounded-3xl overflow-hidden relative min-h-[400px] flex items-center bg-cover bg-center group" data-alt="Close up of a crispy spicy chicken sandwich with lettuce and sauce on a dark background" style="background-image: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.1) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBz8MdoIwm1fAbxKkzdzugCVDFtS1j_JveZpDoJYRi8W7ck-SvrABMM2U7BNh-ZkSzb1VWuyTkyKRdPfp1j494VYvakFj9XvygFtsXMHn45N4MNJcHuxk0_w0iJBwBtxV-czUo7N4_hdNKptALZAJGv494MRypzNk4p1DmyFfdQEkuRNhINYAPzB2lZFikY1hHRlQveQ-43G60tGcveLn7LE9yoWlPzJY7-qTCuLvgs0cVMv644RVMh9vRcXnFL5qSyZH1ksp-cO64');">
+<div class="relative z-10 px-6 sm:px-12 py-12 max-w-xl">
+<span class="inline-block px-3 py-1 bg-primary text-white text-xs font-bold uppercase tracking-wider rounded-full mb-4 animate-fade-in">Limited Time</span>
+<h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4 drop-shadow-sm">
+                            Craving the <br/><span class="text-primary">Crunch?</span>
+</h2>
+<p class="text-slate-200 text-lg sm:text-xl font-medium mb-8 max-w-md">
+                            Get 20% off our new Spicy Crispy Chicken Sandwich combo today only.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary hover:bg-primary-dark text-white px-8 py-3.5 rounded-full font-bold text-lg shadow-lg shadow-primary/30 transition-transform hover:-translate-y-0.5 active:translate-y-0">
+                                Order Deal
+                            </button>
+<button class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white border border-white/40 px-6 py-3.5 rounded-full font-bold transition-colors">
+                                View Details
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Category Navigation -->
+<div class="sticky top-16 sm:top-20 z-40 py-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-transparent transition-all" id="category-nav">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-1">
+<a class="flex-shrink-0 px-5 py-2.5 rounded-full bg-primary text-white font-bold text-sm shadow-md shadow-primary/20 transition-transform active:scale-95 flex items-center gap-2" href="#deals">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                        Deals
+                    </a>
+<a class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-[#361b1b] text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all active:scale-95 flex items-center gap-2 group" href="#burgers">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary">lunch_dining</span>
+                        Burgers
+                    </a>
+<a class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-[#361b1b] text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all active:scale-95 flex items-center gap-2 group" href="#chicken">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary">egg_alt</span>
+                        Chicken
+                    </a>
+<a class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-[#361b1b] text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all active:scale-95 flex items-center gap-2 group" href="#drinks">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary">local_bar</span>
+                        Drinks
+                    </a>
+<a class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-[#361b1b] text-slate-700 dark:text-slate-200 font-bold text-sm border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition-all active:scale-95 flex items-center gap-2 group" href="#sides">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary">tapas</span>
+                        Sides
+                    </a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-16 mt-6">
+<!-- Hot Deals Section (Horizontal Cards) -->
+<section class="scroll-mt-32" id="deals">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">local_offer</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Hot Deals</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Deal Card 1 -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-shadow flex flex-col sm:flex-row gap-6 items-center">
+<div class="flex-1 flex flex-col gap-3 order-2 sm:order-1 text-center sm:text-left w-full">
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white leading-tight">Family Feast Bundle</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">2 Big Burgers, 2 Spicy Chicken Sandwiches, 4 Large Fries, and 4 Drinks.</p>
+</div>
+<div class="mt-auto pt-2">
+<button class="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary dark:hover:bg-primary text-slate-900 dark:text-white hover:text-white px-4 py-2.5 rounded-lg font-bold text-sm transition-colors group">
+<span class="material-symbols-outlined text-lg group-hover:text-white">add</span>
+                                    Add for $24.99
+                                </button>
+</div>
+</div>
+<div class="w-full sm:w-48 h-48 sm:h-32 bg-slate-100 dark:bg-white/5 rounded-xl flex-shrink-0 bg-cover bg-center order-1 sm:order-2" data-alt="Family feast meal with burgers fries and drinks spread on a table" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAY_i-GrNTc2AHVzBhT1BjPTph3s-IYyfNK6wSACPkRkpvZEuiT9053wc01MiHO7LMuNrbXVhB2fW3zH9Tq_rUx8Lzh2FVlYT8yKLG60DpdNF-oQj-luP7ZGLim4whDtMUyCbXlPONDi-NW3pzUZhfJpCkLxGoleCjy59g_dejdVqg1GQqYjVd1pX1BvCLN3nlasIW5s_qLPdwHyTbi3esRFwrE-XcJHaTo2bFkjBbknBD7rn8zNpBZoh6jy0J15RPRHxWVFcF4neM');">
+</div>
+</div>
+<!-- Deal Card 2 -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-shadow flex flex-col sm:flex-row gap-6 items-center">
+<div class="flex-1 flex flex-col gap-3 order-2 sm:order-1 text-center sm:text-left w-full">
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white leading-tight">Date Night Combo</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-2">2 Premium Burgers, 2 Onion Rings, and 2 Milkshakes of your choice.</p>
+</div>
+<div class="mt-auto pt-2">
+<button class="w-full sm:w-auto flex items-center justify-center sm:justify-start gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary dark:hover:bg-primary text-slate-900 dark:text-white hover:text-white px-4 py-2.5 rounded-lg font-bold text-sm transition-colors group">
+<span class="material-symbols-outlined text-lg group-hover:text-white">add</span>
+                                    Add for $18.50
+                                </button>
+</div>
+</div>
+<div class="w-full sm:w-48 h-48 sm:h-32 bg-slate-100 dark:bg-white/5 rounded-xl flex-shrink-0 bg-cover bg-center order-1 sm:order-2" data-alt="Two gourmet burgers with onion rings and milkshakes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBg10qcZua-YgBBZqr2v8v7RY_YHqm7oRwlN-sz2Zl-QVKRGxQfn7eHB7d3SFyK4XGRz4V-hQHtQkTef2vLnxidmEcxrcT62K9ZxD8JifBU5UQs8ht8bxkXZ0XxbNgKTYmsxkfRkFDqIMXK0XErLLzDvUAFoof3YC1fymmiS8rBa_AiRoV7dU47UgcrHgnGNBfwrzzfPb_8ZNz321HGziLTwSqPV7HX2iJrUlG9APF6frxhE737QQufGVEM_MZ3fwOSsJYid46G-3Q');">
+</div>
+</div>
+</div>
+</section>
+<!-- Burgers Section (Vertical Cards) -->
+<section class="scroll-mt-32" id="burgers">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined">lunch_dining</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Signature Burgers</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Burger 1 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Juicy double cheeseburger with melted cheese and sesame bun" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDwM6XgzuOn7I-MQAJbLRxvnl6HQihZ9fkIurImg9Nq58otlK2L1f8OG8KgunbddwIJF6gMnPYp0IMXMnGiMSkE3Qs8IBPfTV51d9Vuu1QhJ2cu-7y3DiwL3aSWIc6HX07PFObTpe2jJPH7A1TPRoEGCE9gtDZHgXCTfMPqHRLrc4FuKpZJE37km4fLytsE6nmfGa8oN8KwlGcHeXnmO0SonHnwu81-9oeZR3-jADwFrt-MQKOJrfzCWARzIMTLJz4t14sWZJ_njCs');">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-black/80 backdrop-blur text-xs font-bold px-2 py-1 rounded-md text-slate-900 dark:text-white shadow-sm">
+                                650 cal
+                             </div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">The Classic Smash</h3>
+<span class="text-lg font-bold text-primary">$8.50</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1 line-clamp-2">Double smashed beef patties, American cheese, lettuce, tomato, and house sauce.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+<!-- Burger 2 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Bacon cheeseburger with bbq sauce dripping down" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1NNSeZY_xPfuTAr4cVpaV2jqVHAa-9JvL1oYsUrK67akmPCu5r4sgl30jAsYipaYPo_UETkjxqc33YDNYCE6j_6QHFokPIH4akYq4JX6byue0YucXYCKlU4xtUH_dLivhlt_kLllJBlA-oKg7VLP9XkM_IhlK-CroZC7De7PwLvWboZpmtsmjik-em8Mr_R0BmTsm-Z6KoflPmuXr1k3gqej5Z_GtV67ffdjovYHk5Ibeu_VVDWG_QY1_Y5k4_DpPTICkeVRIraE');">
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">BBQ Bacon King</h3>
+<span class="text-lg font-bold text-primary">$10.50</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1 line-clamp-2">Crispy bacon, onion rings, cheddar cheese, and smoky BBQ sauce.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+<!-- Burger 3 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Mushroom swiss burger on a wooden board" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCglawV3sY4zd1blU_Q8KPIvftXMBsOTWw2CGRLv3xyPQa1qybIc_C4xTiT9yp4R2RF6slTLxxTly3RMnUVb82YG2kz1jlEXpKbdJowe4UCUHUuF0bQsXbEVJKoDQx7SpNV9y3HWgr-DiUTbKMXCqv27ycc5tckX9v0GBPZkyrbqwNOexl-RGY0XmbmSkAWvLKssLPiAwkpFvlfTYsgDZE7gvPHADB4YfmsDS6UhcaiSwwACCtKQKJrnfF7xD-FT2jZosmJ72t_Ecw');">
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Mushroom Swiss</h3>
+<span class="text-lg font-bold text-primary">$9.25</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1 line-clamp-2">Sautéed mushrooms, caramelized onions, and melted Swiss cheese.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+<!-- Burger 4 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-48 w-full bg-cover bg-center relative" data-alt="Plant based burger with avocado and sprouts" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBVr2naCdc3h_QV0t_gc8XumzEr8q7knhq9MBU37t8lGx58FWLkgBXo6OYYn5wPETBra51ho2EKloFZ_VMHC-l83wHDYoBPUQkoR_-6JO8PNDY3g0ZirHe5bfYW0jAhFGC2BOk_8NKkkdtlPPqAKa9jhPvytht0QvgQoPgh3O4JN0igkhBiIKV85Q5YkQ84XgOZT-gDaQQxdeaQeACH0SVyY8rZVEx8--1klckQss7mcl3jg1mvWv1LwM6ErGZBH2pOgh6E8YmipOk');">
+<div class="absolute top-3 right-3 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-md shadow-sm">
+                                Vegan
+                             </div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">The Vegan Delight</h3>
+<span class="text-lg font-bold text-primary">$11.00</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1 line-clamp-2">Plant-based patty, avocado smash, sprouts, and vegan mayo.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Fried Chicken Section -->
+<section class="scroll-mt-32" id="chicken">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined">egg_alt</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Fried Chicken</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Chicken 1 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-56 w-full bg-cover bg-center relative" data-alt="Spicy fried chicken sandwich with pickles" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApZqGGSHEr7DHSNbauw5VHzdXenkrr0KXcPIDc_jaoY8kW2ZlBn0Grd9Dpd4RuR9k3gh7ilW_ET-zB52K-NRmLbM0MuM80E1koepSgw8ZECWdxS66iQg8f8AuEbWZx_LxndMjgvASX0EOBnh7gwo9avmyvLMkOlGn4RmF6dp5917SnSJgI-a8XWLgAowE7PILau7UzShUuDJ9Q6M93wfGqTwSCWR7NGAVlE2Vzxe3HOaJFUpMqLLokDfUQ1DLIGhA9VwfIyWas-CU');">
+<div class="absolute top-3 left-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded-md shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span> Spicy
+                             </div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Nashville Hot Sandwich</h3>
+<span class="text-lg font-bold text-primary">$9.50</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1">Crispy chicken breast dipped in hot oil, topped with slaw and pickles.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+<!-- Chicken 2 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-56 w-full bg-cover bg-center relative" data-alt="Bucket of fried chicken wings" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbNu2tU77hJL0pe4ixrfNi16HZ8us0C1wtmQTaNy6dWdGd0fHalj1jEJr76EUKxODRWH-mhloSytKWpJEGx-tFp6Vn80xTAsfDgojxCtGq8oT0swkkZydabcSoUSPKVLh-cCT_d09cf9Cvx-C03u3wNXM1ErgTbMX0o9AE51v_tO-f6BFGb_oRKEE_HTxgn63y1u22Ei_kED_LE9EBVT4UGsMD9A15yBD2jBhR_Rxtl2epd1MeIxnbpLlDkbs_QrgqdS-9VWqedIE');">
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">6pc Spicy Wings</h3>
+<span class="text-lg font-bold text-primary">$7.99</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1">Crispy wings tossed in your choice of Buffalo, BBQ, or Honey Garlic sauce.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+<!-- Chicken 3 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+<div class="h-56 w-full bg-cover bg-center relative" data-alt="Plate of chicken tenders with dipping sauce" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBcQxPiL1e9RutaCfUrBQtEgLOzDMeRH6-XzR9KpkMdoYgnFzsMx_eB2APLIMYVnUls91qqBFZgoDMtuuMaJD797kdPSD1vw_GXza6KYQoEKasmxRTYMy4wqwO7B67nBZn1GnJkivSB_wJZm5_wJAtEUFCucJ_UVXjsAQ1vv6Y64R3QKkRrC7QA5C-F6IT59-or4lERaDE7EM_xIcS4x2R90YiKJWdFAmI9tuNYS34eWXdTOSGzcb4cRRLsItY1KrLAcfQQ6ehuOw');">
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">3pc Tenders Box</h3>
+<span class="text-lg font-bold text-primary">$8.99</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-5 flex-1">Hand-breaded buttermilk chicken tenders served with fries and toast.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/5 hover:bg-primary text-slate-900 dark:text-white hover:text-white py-2.5 rounded-lg font-bold transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                Add to Order
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Drinks Section -->
+<section class="scroll-mt-32" id="drinks">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined">local_bar</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Cold Drinks</h2>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Drink 1 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-colors p-4 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-slate-50 dark:bg-white/5 mb-3 bg-cover bg-center" data-alt="Glass of cola with ice and condensation" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA5nknvax2ODn_XiZXmzlWnDEbkqboYNM8IuFDj5TYSTjJw90kPH2aefAZ970uT8U1MyZCSQJ27wj7EaDU1MLN1b0ySYZwiUyozylUfayFv5IwAIbYQF0rmIfUtnj65q-vBQOKE_63pZRwQtPL1N2tb5nBC_j8W2nc8WkzbxvYr6ZgXgb5zrtrW0Nn3sYFLR3IOUK64SZxfApzT5wg_Fn-z60p7mYbUz9KBhuOx2tPkAmhTjgHmm94SeXIxOSK5XOVHPPnCdkZVIfc');"></div>
+<h3 class="font-bold text-slate-900 dark:text-white">Classic Cola</h3>
+<p class="text-xs text-slate-500 mb-3">Large • 300 cal</p>
+<div class="flex items-center justify-between w-full mt-auto">
+<span class="font-bold text-primary">$2.50</span>
+<button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-primary hover:text-white flex items-center justify-center text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Drink 2 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-colors p-4 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-slate-50 dark:bg-white/5 mb-3 bg-cover bg-center" data-alt="Chocolate milkshake with whipped cream" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIDv3tl7gRRUsc12nwO1eTZcEgPIhZg61pqjTlFIfs1N_cKHz3PNFrU6BAnQcyLkVZZZ8_pDWBOqqnVcTiVGUQoBqicqViKRopOTDluVsyDRFHHE8nkSqoeKW_M1mSoR8ABeUOI1H6hWfCo2p5DQGeW-8Ek-ST3ACX2YEPtUAQzLsat8YQP-haM5Mgv1bch4HaFgrGWLIbQwp8k_6OAPVXCOF5O8vzgEj5TPObFPbPp4VOyyBlHDyfUrfJ0S4YPrzmn-OqMkbLfuA');"></div>
+<h3 class="font-bold text-slate-900 dark:text-white">Choco Shake</h3>
+<p class="text-xs text-slate-500 mb-3">Regular • 550 cal</p>
+<div class="flex items-center justify-between w-full mt-auto">
+<span class="font-bold text-primary">$4.50</span>
+<button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-primary hover:text-white flex items-center justify-center text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Drink 3 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-colors p-4 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-slate-50 dark:bg-white/5 mb-3 bg-cover bg-center" data-alt="Fresh lemonade with lemon slices and mint" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0oEFdEA0S2VY_axzabMdt-cXLZuBkMMsRCm3P2lx7ACOwTDYzeEy_PSbRdDZ3P2J7IOnzDTq0imYVuenOGA3wVU613PQPO5xwX3Pmv5WJR2MCUStQhXnu44IJh2MKMtbhB61o66FPteUkCcRWA_X-4vmn4SHojPip41gXw3l6hlArWA4IacN7pzJl68Ej9uA9kG-gquEFrtJpLYFFtGLnV-qVVCHOYX9IO6Df5dRqsvekFPPy_-nWgHTweWj_WnZ4S_B3RCDAI0E');"></div>
+<h3 class="font-bold text-slate-900 dark:text-white">Lemonade</h3>
+<p class="text-xs text-slate-500 mb-3">Large • 220 cal</p>
+<div class="flex items-center justify-between w-full mt-auto">
+<span class="font-bold text-primary">$3.00</span>
+<button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-primary hover:text-white flex items-center justify-center text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Drink 4 -->
+<div class="group bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 hover:border-primary/50 transition-colors p-4 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-slate-50 dark:bg-white/5 mb-3 bg-cover bg-center" data-alt="Orange soda pop in a glass with ice" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFjhVTzfAaBJ7Ba2v5AXVpbuFQhQVLHHw2vJ2oqGhZkkHkp-TE6TByKMMSEjfaldqXQFGEo4i1R-EhEL-6dGaCQIRwXw7IluUav7eiyIf520XKUt1SfTkd5nLF7kwKeiayoROkoQR1dhAxLRL55OutAK-fDKB9rTfFUeZzcxWUQHjbcFdb6INF0c_kr6_WJDcgjVuPm3fM4EuJNUbLfuSkO6Ch_pov5DKWW6Vo4XzsNSiDe443r8t_wVxo-WroHrtCOxtobeLLCJM');"></div>
+<h3 class="font-bold text-slate-900 dark:text-white">Orange Fizz</h3>
+<p class="text-xs text-slate-500 mb-3">Large • 280 cal</p>
+<div class="flex items-center justify-between w-full mt-auto">
+<span class="font-bold text-primary">$2.50</span>
+<button class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-primary hover:text-white flex items-center justify-center text-slate-600 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="bg-white dark:bg-[#1a0b0b] border-t border-slate-100 dark:border-[#2a1515] py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 text-primary bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">fastfood</span>
+</div>
+<h2 class="text-lg font-black text-slate-900 dark:text-white">FastEats</h2>
+</div>
+<p class="text-slate-500 text-sm">Delicious food, delivered fast. Experience the crunch today.</p>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-4">Support</h3>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">FAQ</a></li>
+<li><a class="hover:text-primary" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary" href="#">Feedback</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-4">Legal</h3>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary" href="#">Nutritional Info</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-4">Follow Us</h3>
+<div class="flex gap-4">
+<a class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-slate-500" href="#">
+<!-- Placeholder icon for social media -->
+<span class="material-symbols-outlined text-sm">thumb_up</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-colors text-slate-500" href="#">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</a>
+</div>
+</div>
+</div>
+<div class="text-center text-xs text-slate-400 border-t border-slate-100 dark:border-white/5 pt-8">
+                © 2023 FastEats Inc. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>
